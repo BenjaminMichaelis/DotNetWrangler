@@ -40,11 +40,12 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
+          # The build SDK comes from global.json so Dependabot SDK bumps need no workflow edit.
           # The test project targets net8.0, so its runtime is required alongside the build SDK.
+          global-json-file: ./global.json
           dotnet-version: |
             8.0.x
             10.0.100
-            11.0.100
       - name: Lint GitHub Actions workflows
         if: matrix.os == 'ubuntu-latest'
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.11 .github/workflows/*.yml
